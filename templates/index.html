@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f3">
+  <title>Saffron &amp; Stone | Restaurant dashboard demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Saffron and Stone dashboard">
+        <span class="brand-mark">s<span>.</span></span>
+        <span class="brand-copy"><strong>Saffron<span>&amp;</span>Stone</strong><small>RESTAURANT STUDIO</small></span>
+      </a>
+      <div class="venue-switcher">
+        <span class="venue-avatar">S</span>
+        <span class="venue-copy"><strong>Saffron &amp; Stone</strong><small>Indiranagar, Bengaluru</small></span>
+        <span class="chevron">⌄</span>
+      </div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">⌂</span>Overview</button>
+        <button class="nav-item" data-view="orders"><span class="nav-icon">▤</span>Orders<span class="nav-count" id="newOrderCount">2</span></button>
+        <button class="nav-item" data-view="menu"><span class="nav-icon">▧</span>Menu</button>
+        <button class="nav-item" data-view="reservations"><span class="nav-icon">▦</span>Reservations</button>
+        <button class="nav-item" data-view="inventory"><span class="nav-icon">▣</span>Inventory<span class="nav-dot"></span></button>
+        <button class="nav-item" data-view="customers"><span class="nav-icon">♙</span>Customers</button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-tip">
+        <span class="tip-icon">✦</span>
+        <strong>Your daily snapshot</strong>
+        <p>You're up <b>12.8%</b> this week. Keep the good things cooking.</p>
+        <button class="tip-link" data-view="overview">View insights <span>→</span></button>
+      </div>
+      <button class="profile-button">
+        <span class="profile-avatar">AM</span>
+        <span class="profile-copy"><strong>Alex Morgan</strong><small>Restaurant owner</small></span>
+        <span class="profile-more">···</span>
+      </button>
+      <div class="sidebar-foot">DEMO WORKSPACE <span>•</span> DATA RESETS ON RESTART</div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumbs">Workspace <span>/</span> <strong id="breadcrumb">Overview</strong></div>
+        <div class="topbar-actions">
+          <label class="search-box"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search orders..." autocomplete="off"><kbd>⌘ K</kbd></label>
+          <button class="icon-button notification-button" id="notificationButton" aria-label="Notifications">♧<i></i></button>
+          <button class="top-avatar" aria-label="Alex Morgan profile">AM</button>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow"><span class="live-dot"></span><span id="todayLabel"></span></div>
+            <h1 id="pageTitle">Good afternoon, Alex <span class="wave">✦</span></h1>
+            <p id="pageSubtitle">Here's what's happening at your restaurant today.</p>
+          </div>
+          <div class="heading-actions">
+            <button class="button button-secondary" id="resetDemoButton"><span>↻</span> Reset demo</button>
+            <button class="button button-primary" id="newOrderButton"><span>＋</span> New order</button>
+          </div>
+        </div>
+
+        <div class="demo-banner">
+          <span class="demo-icon">✳</span>
+          <span><strong>You're exploring a live demo.</strong> All activity uses sample data and resets when the server restarts.</span>
+          <button id="dismissBanner" aria-label="Dismiss demo message">×</button>
+        </div>
+
+        <section id="viewRoot" aria-live="polite">
+          <div class="loading-state"><span class="loader"></span> Preparing your restaurant dashboard...</div>
+        </section>
+        <footer class="page-footer"><span>Made for the love of good food.</span><span>SAFFRON &amp; STONE <i>•</i> DEMO</span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <dialog class="entry-dialog" id="entryDialog" aria-labelledby="dialogTitle">
+    <form id="entryForm">
+      <div class="dialog-head"><div><h2 id="dialogTitle"></h2><p id="dialogSubtitle"></p></div><button type="button" class="dialog-close" id="closeDialog" aria-label="Close dialog">×</button></div>
+      <div class="dialog-fields" id="dialogFields"></div>
+      <div class="dialog-actions"><button type="button" class="button button-secondary" id="cancelDialog">Cancel</button><button type="submit" class="button button-primary" id="submitDialog">Save to demo</button></div>
+    </form>
+  </dialog>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>
